@@ -21,6 +21,7 @@ include(
         'basic',
         'checkpoint-tasks',
         'child-thread',
+        'collections',
         'hierarchical-workflow',
         'run-child-workflow',
         'conditionals-while',

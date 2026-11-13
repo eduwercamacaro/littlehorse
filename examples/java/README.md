@@ -39,6 +39,7 @@ Most Java examples start a long-lived worker process. Keep that command running 
 - [`checkpoint-tasks/`](./checkpoint-tasks/README.md): Checkpoint task usage.
 - [`child-thread/`](./child-thread/README.md): Spawn and coordinate child threads.
 - `child-workflow/`: Child workflow example source (no README yet).
+- [`collections/`](./collections/README.md): Event-driven collections with human approval and delayed follow-up.
 - [`conditionals/`](./conditionals/README.md): `if/else` workflow logic.
 - [`conditionals-while/`](./conditionals-while/README.md): `while` loops in workflows.
 - [`correlated-event/`](./correlated-event/README.md): Correlate events into workflows.

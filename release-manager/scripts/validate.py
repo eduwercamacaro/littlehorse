@@ -176,7 +176,8 @@ def validate_minor(version: str) -> bool:
                 file=sys.stderr,
             )
             ok = False
-    ok = check_branch_is(MAIN_BRANCH) and ok
+    if ok:
+        ok = check_branch_is(expected_branch(version)) and ok
     return ok
 
 

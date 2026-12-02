@@ -261,13 +261,18 @@ class TestValidateMajor(unittest.TestCase):
 
 class TestValidateMinor(unittest.TestCase):
     @patch("validate.subprocess.run")
-    def test_valid_minor_on_main(self, mock_run):
-        mock_run.side_effect = git_side_effect(MAIN_BRANCH, clean=True)
+    def test_valid_minor_on_release_branch(self, mock_run):
+        mock_run.side_effect = git_side_effect("1.2", clean=True)
         self.assertTrue(validate.validate_minor("1.2.0"))
 
     @patch("validate.subprocess.run")
     def test_minor_wrong_branch(self, mock_run):
-        mock_run.side_effect = git_side_effect("1.2", clean=True)
+        mock_run.side_effect = git_side_effect("1.3", clean=True)
+        self.assertFalse(validate.validate_minor("1.2.0"))
+
+    @patch("validate.subprocess.run")
+    def test_minor_on_main_rejected(self, mock_run):
+        mock_run.side_effect = git_side_effect(MAIN_BRANCH, clean=True)
         self.assertFalse(validate.validate_minor("1.2.0"))
 
     @patch("validate.subprocess.run")
